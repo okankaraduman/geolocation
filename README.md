@@ -65,6 +65,9 @@ Responses:
 - `200` when the IP exists
 - `400` for invalid IP input
 - `404` when the IP is not found
+- `500` for unexpected server-side failures
+
+For `500` responses, the API does not return the specific internal error details to the client. That is intentional for this public-facing service. If this were an internal-only service, returning the exact error to the client would be a reasonable tradeoff.
 
 ## Configuration
 
