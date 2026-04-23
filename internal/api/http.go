@@ -15,7 +15,7 @@ type LookupService interface {
 
 func NewMux(svc LookupService) *http.ServeMux {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /v1/geolocation/{ip}", geolocationHandler(svc))
+	mux.HandleFunc("GET /v1/geolocations/{ip}", geolocationHandler(svc))
 	return mux
 }
 

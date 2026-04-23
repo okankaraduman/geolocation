@@ -34,7 +34,7 @@ func TestGeolocationHandlerSuccess(t *testing.T) {
 		},
 	})
 
-	req := httptest.NewRequest(http.MethodGet, "/v1/geolocation/200.106.141.15", nil)
+	req := httptest.NewRequest(http.MethodGet, "/v1/geolocations/200.106.141.15", nil)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
 
@@ -66,7 +66,7 @@ func TestGeolocationHandlerInvalidIP(t *testing.T) {
 		},
 	})
 
-	req := httptest.NewRequest(http.MethodGet, "/v1/geolocation/bad-ip", nil)
+	req := httptest.NewRequest(http.MethodGet, "/v1/geolocations/bad-ip", nil)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
 
@@ -82,7 +82,7 @@ func TestGeolocationHandlerNotFound(t *testing.T) {
 		},
 	})
 
-	req := httptest.NewRequest(http.MethodGet, "/v1/geolocation/1.1.1.1", nil)
+	req := httptest.NewRequest(http.MethodGet, "/v1/geolocations/1.1.1.1", nil)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
 
@@ -98,7 +98,7 @@ func TestGeolocationHandlerInternalError(t *testing.T) {
 		},
 	})
 
-	req := httptest.NewRequest(http.MethodGet, "/v1/geolocation/1.1.1.1", nil)
+	req := httptest.NewRequest(http.MethodGet, "/v1/geolocations/1.1.1.1", nil)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
 
@@ -115,7 +115,7 @@ func TestGeolocationHandlerRequiresIPPathSegment(t *testing.T) {
 		},
 	})
 
-	req := httptest.NewRequest(http.MethodGet, "/v1/geolocation/", nil)
+	req := httptest.NewRequest(http.MethodGet, "/v1/geolocations/", nil)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
 

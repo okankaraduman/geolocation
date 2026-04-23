@@ -43,7 +43,7 @@ At the end of the import, it returns statistics including elapsed time and accep
 
 Endpoint:
 
-`GET /v1/geolocation/{ip}`
+`GET /v1/geolocations/{ip}`
 
 Example response:
 
@@ -107,7 +107,7 @@ go run ./cmd/api
 Test:
 
 ```bash
-curl http://localhost:8080/v1/geolocation/200.106.141.15
+curl http://localhost:8080/v1/geolocations/200.106.141.15
 ```
 
 If port `8080` is already in use:
@@ -130,7 +130,7 @@ Current total coverage is around `70%`.
 
 - The dataset is modeled as exact-IP records because the input format provides a single `ip_address` field.
 - `mystery_value` is stored as a string and preserved as-is. The field is part of the input format, but its meaning is unknown, so the implementation avoids inventing semantics or coercing it into a numeric type.
-- The database keeps `ip_address` unique and indexed. This matches the exact-IP data model and supports fast lookup for `GET /v1/geolocation/{ip}`.
+- The database keeps `ip_address` unique and indexed. This matches the exact-IP data model and supports fast lookup for `GET /v1/geolocations/{ip}`.
 - The importer uses batch inserts instead of inserting one row at a time to reduce database round-trips and make larger imports more efficient.
 - Schema migration is kept as an explicit setup step instead of being triggered automatically by the importer or API. This keeps schema lifecycle separate from runtime behavior and avoids surprising schema changes during normal application execution.
 - The higher-value logic lives in the reusable library packages, not in `cmd/*`.
